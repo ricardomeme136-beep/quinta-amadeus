@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedir Orçamento – Quinta Amadeus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family:'Montserrat',sans-serif; background:#f6f4f1; }
+        h1,h2,.elegant{ font-family:'Cormorant Garamond',serif }
+        :root{
+            --gold:#bfa37c;
+            --text:#4b4b4b;
+        }
+    </style>
+</head>
+<body>
+
+ 
+
+<!-- HERO -->
+<section class="relative h-[70vh] flex items-center justify-center text-center">
+    <div class="absolute inset-0 bg-cover bg-center"
+         style="background-image:url('3nb00597_6_112538-175579737182433.webp')"></div>
+    <div class="absolute inset-0 bg-white/50"></div>
+
+    <div class="relative px-6">
+        <h1 class="text-5xl md:text-6xl elegant text-[var(--gold)] mb-6">
+            Vamos tornar o teu sonho realidade
+        </h1>
+        <p class="text-lg text-[var(--text)] max-w-2xl mx-auto">
+            Envia-nos os detalhes do teu evento e entraremos em contacto contigo.
+        </p>
+    </div>
+</section>
+
+<!-- FORM -->
+<section class="py-24 px-6 bg-white">
+    <div class="max-w-3xl mx-auto">
+
+        <form action="https://api.web3forms.com/submit" method="POST"
+              class="bg-[#f6f4f1] p-10 rounded-3xl shadow-xl space-y-6">
+
+            <!-- 🔴 SUBSTITUI ESTE VALUE PELO TEU ACCESS KEY REAL -->
+            <input type="hidden" name="access_key" value="COLOCA_AQUI_A_TUA_KEY_WEB3FORMS">
+
+            <input type="hidden" name="subject" value="Novo pedido de orçamento - Quinta Amadeus">
+            <input type="hidden" name="from_name" value="Website Quinta Amadeus">
+
+            <div>
+                <label class="block mb-2">Nome</label>
+                <input type="text" name="name" required class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label class="block mb-2">Email</label>
+                <input type="email" name="email" required class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label class="block mb-2">Telemóvel</label>
+                <input type="text" name="phone" class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label class="block mb-2">Tipo de Evento</label>
+                <select name="evento" class="w-full p-3 rounded-xl">
+                    <option>Casamento</option>
+                    <option>Batizado</option>
+                    <option>Evento Privado</option>
+                    <option>Evento Corporativo</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block mb-2">Mensagem</label>
+                <textarea name="message" rows="4" class="w-full p-3 rounded-xl"></textarea>
+            </div>
+
+            <button type="submit"
+                class="w-full mt-6 px-10 py-4 border border-[var(--gold)] text-[var(--gold)] rounded-full hover:bg-[var(--gold)] hover:text-white transition">
+                Enviar Pedido de Orçamento
+            </button>
+        </form>
+
+    </div>
+</section>
+
+</body>
+</html>

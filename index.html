@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quinta Amadeus – Espaço de Eventos Elegante</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; overflow-x: hidden; background:#f6f4f1; }
+        h1, h2, h3, .elegant { font-family: 'Cormorant Garamond', serif; }
+
+        :root {
+            --gold: #bfa37c;
+            --beige: #eae6df;
+            --soft: #f6f4f1;
+            --stone: #d6d1c9;
+            --text: #4b4b4b;
+        }
+
+        #preloader{
+            position:fixed; inset:0; background:#ffffff;
+            display:flex; align-items:center; justify-content:center;
+            z-index:9999; transition:opacity .5s ease;
+        }
+        .loader{
+            width:50px; height:50px; border:4px solid var(--beige);
+            border-top:4px solid var(--gold); border-radius:50%;
+            animation:spin 1s linear infinite;
+        }
+        @keyframes spin{to{transform:rotate(360deg)}}
+
+        nav{transition:all .3s ease}
+        nav.scrolled{
+            background:rgba(255,255,255,.95);
+            backdrop-filter:blur(10px);
+            box-shadow:0 10px 30px rgba(0,0,0,.08)
+        }
+
+        .hero-slide{position:absolute; inset:0; opacity:0; transition:opacity 1.5s ease; background-size:cover; background-position:center}
+        .hero-slide.active{opacity:1}
+
+        .fade-in{opacity:0; transform:translateY(30px); transition:opacity .6s ease, transform .6s ease}
+        .fade-in.visible{opacity:1; transform:none}
+
+        .event-card{position:relative; overflow:hidden; border-radius:20px; height:380px; transition:.4s ease}
+        .event-card:hover{transform:translateY(-8px)}
+        .event-overlay{position:absolute; inset:0; background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+        .event-content{position:absolute; bottom:0; padding:30px; color:white}
+
+        .gallery-item{overflow:hidden; border-radius:16px}
+        .gallery-item img{transition:.6s ease}
+        .gallery-item:hover img{transform:scale(1.1)}
+
+        #mobile-menu{transform:translateX(100%); transition:.3s ease}
+        #mobile-menu.active{transform:translateX(0)}
+    </style>
+</head>
+<body>
+
+<div id="preloader"><div class="loader"></div></div>
+
+<nav class="fixed top-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+        <div class="text-3xl elegant text-[var(--gold)]">Quinta Amadeus</div>
+        <div class="hidden md:flex space-x-10 text-[var(--text)] font-medium">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#eventos">Eventos</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#contactos">Contactos</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden">☰</button>
+    </div>
+</nav>
+
+<div id="mobile-menu" class="fixed top-0 right-0 w-64 h-full bg-white shadow-2xl z-50 p-6">
+    <button id="close-menu" class="mb-8">✕</button>
+    <div class="flex flex-col space-y-4">
+        <a href="#inicio" class="menu-link">Início</a>
+        <a href="#sobre" class="menu-link">Sobre</a>
+        <a href="#eventos" class="menu-link">Eventos</a>
+        <a href="#galeria" class="menu-link">Galeria</a>
+        <a href="#contactos" class="menu-link">Contactos</a>
+    </div>
+</div>
+
+<section id="inicio" class="relative h-screen overflow-hidden">
+    <div class="hero-slide active" style="background-image:url('3nb00597_6_112538-175579737182433.webp')"></div>
+    <div class="absolute inset-0 bg-white/40"></div>
+    <div class="relative h-full flex flex-col items-center justify-center text-center px-6">
+        <h1 class="text-6xl md:text-7xl elegant mb-6 text-[var(--gold)] fade-in">Quinta Amadeus</h1>
+        <p class="text-xl max-w-2xl text-[var(--text)] fade-in">Um espaço luminoso, elegante e intemporal para momentos únicos</p>
+        <a href="#orcamento" class="mt-10 px-10 py-4 border border-[var(--gold)] text-[var(--gold)] rounded-full hover:bg-[var(--gold)] hover:text-white transition fade-in">Pedir Orçamento</a>
+    </div>
+</section>
+
+<section id="sobre" class="py-24 px-6 bg-white">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+        <div class="fade-in">
+            <h2 class="text-5xl elegant mb-6 text-[var(--gold)]">Sobre a Quinta</h2>
+            <p class="text-lg text-[var(--text)] leading-relaxed">
+                A Quinta Amadeus é um espaço pensado para eventos sofisticados, onde a luz natural, os tons claros e a harmonia arquitetónica criam um ambiente sereno e exclusivo.
+            </p>
+        </div>
+        <img src="whatsapp-image-2022-08-27-at-22-46-09-5_6_112538-166203995675648.webp" class="rounded-3xl shadow-xl fade-in" />
+    </div>
+</section>
+
+<section id="eventos" class="py-24 px-6 bg-[var(--soft)]"> <h2 class="text-5xl elegant text-center mb-16 text-[var(--gold)] fade-in">Eventos</h2> <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10"> <div class="event-card fade-in"><img src="ftp07864_6_112538-172202667844420.webp" class="w-full h-full object-cover"><div class="event-overlay"></div><div class="event-content"><h3 class="text-3xl elegant">Casamentos</h3></div></div> <div class="event-card fade-in"><img src="showroom-25-151_6_112538-174076185476922.webp" class="w-full h-full object-cover"><div class="event-overlay"></div><div class="event-content"><h3 class="text-3xl elegant">Batizados</h3></div></div> <div class="event-card fade-in"><img src="3nb00597_6_112538-175579737182433.webp" class="w-full h-full object-cover"><div class="event-overlay"></div><div class="event-content"><h3 class="text-3xl elegant">Eventos Privados</h3></div></div> </div> </section>
+
+<section id="detalhes" class="py-24 px-6 bg-white">
+    <div class="max-w-5xl mx-auto text-center">
+        <p class="text-lg text-[var(--text)] mb-10 fade-in">Cada detalhe foi pensado para proporcionar conforto, elegância e uma experiência memorável.</p>
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="fade-in">
+                <h3 class="text-4xl elegant text-[var(--gold)]">2 500 m²</h3>
+                <p class="mt-2 text-[var(--text)]">Área total do espaço</p>
+            </div>
+            <div class="fade-in">
+                <h3 class="text-4xl elegant text-[var(--gold)]">Até 300 pessoas</h3>
+                <p class="mt-2 text-[var(--text)]">Capacidade máxima</p>
+            </div>
+            <div class="fade-in">
+                <h3 class="text-4xl elegant text-[var(--gold)]">★★★★★</h3>
+                <p class="mt-2 text-[var(--text)]">Avaliação dos clientes</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="galeria" class="py-24 px-6 bg-white"> <h2 class="text-5xl elegant text-center mb-16 text-[var(--gold)] fade-in">O Espaço</h2> <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6"> <div class="gallery-item fade-in"><img src="showroom-25-284_6_112538-174076191633333.webp" class="w-full h-64 object-cover"></div> <div class="gallery-item fade-in"><img src="ftp00254-edit_6_112538-171387832424924.webp" class="w-full h-64 object-cover"></div> <div class="gallery-item fade-in"><img src="2183_6_112538-160553840123476.webp" class="w-full h-64 object-cover"></div> </div> </section>
+
+<section id="contactos" class="py-24 px-6 bg-[var(--soft)] text-center">
+    <h2 class="text-5xl elegant mb-10 text-[var(--gold)]">Contactos</h2>
+    <p class="text-lg text-[var(--text)]">📍 Av. das Areias 34, Modelos</p>
+    <p class="text-lg text-[var(--text)] mt-2">📞 917 089 244</p>
+</section>
+
+<section id="localizacao" class="py-24 px-6 bg-white">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+
+        <!-- Informação -->
+        <div class="fade-in">
+            <h2 class="text-5xl elegant mb-6 text-[var(--gold)]">Onde Estamos</h2>
+            <p class="text-lg text-[var(--text)] mb-4">
+                Quinta Amadeus é o espaço ideal para celebrar momentos únicos com elegância, conforto e tranquilidade.
+            </p>
+
+            <div class="space-y-2 text-[var(--text)]">
+                <p><strong>📍 Morada:</strong> Av. das Areias 34, Modelos</p>
+                <p><strong>📞 Telemóvel:</strong> 917 089 244</p>
+            </div>
+
+            <a href="contactos.html"
+               class="inline-block mt-8 px-10 py-4 border border-[var(--gold)] text-[var(--gold)] rounded-full hover:bg-[var(--gold)] hover:text-white transition">
+                Pedir Orçamento
+            </a>
+        </div>
+
+        <!-- Mapa -->
+        <div class="rounded-3xl overflow-hidden shadow-xl fade-in">
+            <iframe
+                src="https://www.google.com/maps?q=Av.%20das%20Areias%2034,%20Modelos&output=embed"
+                width="100%"
+                height="450"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+
+<footer class="bg-white py-8 text-center text-sm text-gray-500">
+    © 2024 Quinta Amadeus · Todos os direitos reservados
+</footer>
+
+<script>
+window.addEventListener('load',()=>{document.getElementById('preloader').style.opacity=0;setTimeout(()=>document.getElementById('preloader').remove(),500)})
+
+const nav=document.querySelector('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>50));
+
+const menuBtn=document.getElementById('mobile-menu-btn');
+const menu=document.getElementById('mobile-menu');
+const close=document.getElementById('close-menu');
+menuBtn.onclick=()=>menu.classList.add('active');
+close.onclick=()=>menu.classList.remove('active');
+
+document.querySelectorAll('.menu-link').forEach(l=>l.onclick=()=>menu.classList.remove('active'));
+
+const observer=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('visible')),{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
